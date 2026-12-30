@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#081b2a">
+    <meta name="description" content="Uma aventura idle original pelos mares desconhecidos.">
+    <title>Marés &amp; Lendas — Aventura idle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Marés e Lendas, início">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>MARÉS <span class="brand-amp">&amp;</span> LENDAS</span>
+        </a>
+        <div class="wallet" aria-label="Recursos">
+          <span class="wallet-item"><span aria-hidden="true">🪙</span><strong id="coins">0</strong></span>
+        </div>
+      </header>
+
+      <section class="captain-banner">
+        <div class="captain-copy">
+          <span class="eyebrow">DIÁRIO DE BORDO <span class="status-dot"></span> EM EXPEDIÇÃO</span>
+          <h1>O mar chama,<br><span>capitão.</span></h1>
+          <p>Seu bando continua navegando,<br>mesmo quando você está longe.</p>
+        </div>
+        <div class="captain-art" aria-hidden="true">
+          <span class="sun"></span>
+          <span class="bird bird-one">⌁</span>
+          <span class="bird bird-two">⌁</span>
+          <span class="island-shape"></span>
+          <span class="palm">🌴</span>
+          <span class="ship">⛵</span>
+          <span class="wave wave-one"></span>
+          <span class="wave wave-two"></span>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Navegação do jogo">
+        <button class="tab active" type="button" data-tab="voyage"><span aria-hidden="true">⚓</span> Viagem</button>
+        <button class="tab" type="button" data-tab="map"><span aria-hidden="true">🗺️</span> Mapa</button>
+        <button class="tab" type="button" data-tab="crew"><span aria-hidden="true">🏴‍☠️</span> Bando</button>
+      </nav>
+
+      <section class="screen" data-screen="voyage">
+        <article class="island-card">
+          <div class="island-art" aria-hidden="true">
+            <span class="island-sun"></span>
+            <span class="island-cloud cloud-a"></span>
+            <span class="island-cloud cloud-b"></span>
+            <span class="island-palm palm-a">🌴</span>
+            <span class="island-palm palm-b">🌴</span>
+            <span class="island-land"></span>
+            <span class="island-boat">⛵</span>
+            <span class="island-water"></span>
+          </div>
+          <div class="island-details">
+            <div class="stage-line"><span id="chapter-name">MAR DE ÂMBAR</span><span id="stage-number">FASE 01 / 12</span></div>
+            <h2 id="island-name">Porto das Brumas</h2>
+            <p class="island-subtitle"><span aria-hidden="true">⚔</span> <span id="enemy-name">Caranguejo de Coral</span></p>
+            <div class="progress-label"><span>EXPEDIÇÃO</span><strong id="progress-value">0%</strong></div>
+            <div class="progress-track" role="progressbar" aria-label="Progresso da expedição" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+              <span class="progress-fill" id="progress-fill"></span>
+            </div>
+            <div class="battle-stats">
+              <span>⚔ <strong id="power-value">3</strong> força</span>
+              <span>◷ <strong id="rate-value">3</strong> moedas/s</span>
+            </div>
+          </div>
+        </article>
+
+        <button class="action-button" type="button" id="attack-button">
+          <span class="action-icon" aria-hidden="true">⚔</span>
+          <span><strong>Dar uma mão ao bando</strong><small>Toque para avançar mais rápido</small></span>
+          <span class="action-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">CRESÇA A SUA LENDA</span><h2>Melhorias do navio</h2></div>
+          <span class="heading-sparkle" aria-hidden="true">✧</span>
+        </div>
+        <div class="upgrade-list">
+          <article class="upgrade-card">
+            <div class="upgrade-icon crew-icon" aria-hidden="true">⚔️</div>
+            <div class="upgrade-copy"><h3>Treinar o bando</h3><p>Mais força para explorar</p><span id="crew-level" class="level-pill">NÍVEL 1</span></div>
+            <button class="buy-button" id="buy-crew" type="button" aria-label="Treinar o bando por 45 moedas"><span>+2 força</span><strong>🪙 <b id="crew-cost">45</b></strong></button>
+          </article>
+          <article class="upgrade-card">
+            <div class="upgrade-icon ship-icon" aria-hidden="true">⛵</div>
+            <div class="upgrade-copy"><h3>Reforçar o navio</h3><p>Mais moedas por segundo</p><span id="ship-level" class="level-pill">NÍVEL 1</span></div>
+            <button class="buy-button" id="buy-ship" type="button" aria-label="Reforçar o navio por 55 moedas"><span>+2 moedas/s</span><strong>🪙 <b id="ship-cost">55</b></strong></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen hidden" data-screen="map">
+        <div class="section-heading map-heading">
+          <div><span class="eyebrow">CARTAS NÁUTICAS</span><h2>Um mundo por descobrir</h2></div>
+          <span class="heading-sparkle" aria-hidden="true">✧</span>
+        </div>
+        <p class="map-intro">Atravesse três mares e descubra doze lugares lendários. Cada parada guarda uma história e um desafio.</p>
+        <div id="map-list" class="map-list"></div>
+      </section>
+
+      <section class="screen hidden" data-screen="crew">
+        <div class="section-heading crew-heading">
+          <div><span class="eyebrow">NÃO SE NAVEGA SÓ</span><h2>O seu bando</h2></div>
+          <span class="heading-sparkle" aria-hidden="true">✧</span>
+        </div>
+        <p class="map-intro">Uma tripulação unida transforma qualquer travessia em uma grande aventura.</p>
+        <div class="crew-roster">
+          <article class="crew-member"><div class="member-avatar avatar-coral" aria-hidden="true">🧭</div><div><h3>Lia Ventomar</h3><p>Navegadora · encontra rotas seguras</p></div><span class="member-status">A BORDO</span></article>
+          <article class="crew-member"><div class="member-avatar avatar-gold" aria-hidden="true">🛠️</div><div><h3>Tom Brasa</h3><p>Carpinteiro · cuida do casco</p></div><span class="member-status">A BORDO</span></article>
+          <article class="crew-member"><div class="member-avatar avatar-blue" aria-hidden="true">🎻</div><div><h3>Nico Maré</h3><p>Músico · anima a longa viagem</p></div><span class="member-status">A BORDO</span></article>
+        </div>
+        <article class="crew-bonus"><span aria-hidden="true">✨</span><div><strong>O poder do bando</strong><p>Treine sua equipe na aba Viagem para aumentar a força de exploração.</p></div></article>
+      </section>
+
+      <footer class="game-footer"><span>MARÉS &amp; LENDAS</span><span>Uma aventura feita de mar aberto ✦</span></footer>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>
