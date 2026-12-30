@@ -70,6 +70,8 @@ function render() {
   const shipCost = getUpgradeCost(state, 'ship');
   $('#crew-cost').textContent = numberFormat.format(crewCost);
   $('#ship-cost').textContent = numberFormat.format(shipCost);
+  $('#buy-crew').setAttribute('aria-label', `Treinar o bando por ${numberFormat.format(crewCost)} moedas`);
+  $('#buy-ship').setAttribute('aria-label', `Reforçar o navio por ${numberFormat.format(shipCost)} moedas`);
   $('#buy-crew').disabled = state.coins < crewCost;
   $('#buy-ship').disabled = state.coins < shipCost;
   $('#attack-button').disabled = state.complete;
